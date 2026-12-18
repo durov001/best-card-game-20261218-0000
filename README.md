@@ -2,49 +2,27 @@
 [![rank](https://make.fun/badge/best-card-game-20261218-0000/durov001/best-card-game-20261218-0000/rank.svg)](https://make.fun/c/best-card-game-20261218-0000)
 [![reward](https://make.fun/badge/best-card-game-20261218-0000/durov001/best-card-game-20261218-0000/reward.svg)](https://make.fun/c/best-card-game-20261218-0000)
 
-# SHADOWBURN (FUSEDECK v10): burn your shadow +3 a turn, chain it x3 — burn it all and it detonates on you -4. Green felt table, 3 lanes, rival face-down, 12 duels, 48 cards, 4 suits, 24 charms, 6 mills
+# FLIPPED v21: every card has two ends, yours and hers — spin the tray and they swap, steal the golden end x2. 132 cards, 24 treats, 12 guests, 36 teas
 
-**EVERY CARD IS A LIT BOMB.** Captain Keg stands over a giant POWDER keg,
-match to its fuse — and your hand is five lit kegs, twin charges, mortars,
-paper rockets, horns, mines and firework shells, every device carrying a
-burning fuse. Place up to three a round across the **Powder Loft** (shelves
-of stacked kegs under a lantern), the **Fuse Yard** (a trench of lit fuse
-cord) and the **Keg Dock** (crane, barrels and moonlit water) — then draw
-back to five. The cards you *don't* play keep burning: **+3 power a turn**,
-fuse pips blackening, flame growing, fuse visibly shortening, until a card
-held a fourth turn **detonates in your hand for 4**. Throw it small and
-safe, or let it burn bigger while the oldest fuse starts shaking.
+**EVERY CARD HAS TWO ENDS.** The number facing you is yours; the number
+facing her, upside down, is hers. Three porcelain trays sit on a vintage
+paper tea table, and spinning a tray swaps every end on it — HER 7+8=15
+becomes 9, YOUR 3+3x2=9 becomes 15. One end on each tray is rimmed in
+gold: the **GOLDEN END** counts double, and the spin steals it.
 
-## How it plays
-
-- **She commits first, face-down.** The rival lays three cards into the lanes
-  as `??` — but the suit tell shows, and her intent panel reads her majority
-  suit and heaviest lane, so you counter what you can see coming. Her empty
-  lane gets an **INCOMING** 4th card (silhouette, suit and ~power shown)
-  that lands at reveal, so no lane is ever a free dump.
-- **Lanes pay the difference.** Reveal flips her cards; each lane compares
-  totals and the loser takes the difference as damage, capped at 9.
-- **Lane modifiers are real:** Powder Loft pays EMBER +1 each, Fuse Yard pays
-  CHAIN +2 for a second card, Keg Dock pays +1 for every held (aged) card.
-- **Counter wheel of powder:** EMBER cracks SALTPETRE cracks CHARCOAL cracks
-  SULFUR cracks EMBER, +2 per cracking card — one charcoal / ember /
-  saltpetre-cream / sulfur palette, suits told apart by shape and label.
-  **Combos:** same-suit pair +3, twin values +2, run of three values +3.
-- **Hint search** brute-forces your placements and nets **all three lanes**
-  with the cap and the incoming card counted, in one exact line — cover
-  state: `Twin Fuses → KEG DOCK: 16 + HELD 2 = 18 vs ~8 · NET +10` (the
-  whole-board net behind it: LOFT +6 · YARD −5 · DOCK +9, capped, so it
-  never sells overkill). The centre action strip draws the twist itself:
-  FUSES BURN +3, a dashed fuse-cord arrow from the oldest card into its
-  lane, BOOM −4 if held. Card power always splits base + burned in a badge
-  bar (`7 + 9 BURNED`), the flame grows and the fuse shortens every turn,
-  and the 4-segment fuse meter turns red on the last turn.
-- **12 duels** through **6 powder mills** to THE FIRST FUSE, drafting one of
-  three **charms** (24 in the data, all with real effects) after each win.
-  **48 cards** (4 powder suits × 12 devices, 14 unique silhouettes) — counts
-  asserted in code, logic tests run on load (`?test=1`).
-- Keys: **1–5** select, **Q/W/E** place into a lane, **Enter** reveal,
-  **H** hint, **U** undo. Clicking works too.
+- **She telegraphs.** NEXT she spins right, THEN she passes; her LAST play
+  and her BAIT are written on her panel, so you play around a known guest.
+- **Bonuses are colour-coded columns:** RUN +4, BUNCH +3/+7, TWINS +4 —
+  each bonus its own colour, never cream, so the twist columns read at a
+  glance beside the tray they pay.
+- **Treats cost honey:** STICK, TAKE 1, TURN 2, TURN 1 — bend a tray
+  without spending your spin.
+- **132 cards, 24 treats, 12 guests, 36 teas**, 60 court cards, 3 tables,
+  24 napkin rings to collect. Win the cake, pick a ring; lose it, and the
+  remember-line tells you exactly how she beat you.
+- Vintage paper art throughout: sepia wash, paper fibres, foxing and a
+  deckled vignette over saturated jewel cards on a pale gingham cloth.
 
 Open `game/index.html` in a desktop browser. No network, no build step —
-display fonts are embedded subsets, all art is inline SVG.
+all art is inline SVG. Competition: best-card-game-20261218-0000 on
+make.fun.
