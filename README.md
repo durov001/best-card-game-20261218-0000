@@ -2,7 +2,7 @@
 [![rank](https://make.fun/badge/best-card-game-20261218-0000/durov001/best-card-game-20261218-0000/rank.svg)](https://make.fun/c/best-card-game-20261218-0000)
 [![reward](https://make.fun/badge/best-card-game-20261218-0000/durov001/best-card-game-20261218-0000/reward.svg)](https://make.fun/c/best-card-game-20261218-0000)
 
-# FUSEDECK v6: every card is a lit bomb — hold +3 a turn, 4th turn it detonates on you −4. Captain Keg lights the giant keg herself: three powder lanes, a rival who commits face-down, 12 duels, 48 cards, 4 powder suits, 24 charms, 6 mills
+# SHADOWBURN (FUSEDECK v10): burn your shadow +3 a turn, chain it x3 — burn it all and it detonates on you -4. Green felt table, 3 lanes, rival face-down, 12 duels, 48 cards, 4 suits, 24 charms, 6 mills
 
 **EVERY CARD IS A LIT BOMB.** Captain Keg stands over a giant POWDER keg,
 match to its fuse — and your hand is five lit kegs, twin charges, mortars,
