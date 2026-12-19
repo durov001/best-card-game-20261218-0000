@@ -2,27 +2,27 @@
 [![rank](https://make.fun/badge/best-card-game-20261218-0000/durov001/best-card-game-20261218-0000/rank.svg)](https://make.fun/c/best-card-game-20261218-0000)
 [![reward](https://make.fun/badge/best-card-game-20261218-0000/durov001/best-card-game-20261218-0000/reward.svg)](https://make.fun/c/best-card-game-20261218-0000)
 
-# FLIPPED v21: every card has two ends, yours and hers — spin the tray and they swap, steal the golden end x2. 132 cards, 24 treats, 12 guests, 36 teas
+# THE CAROUSEL KITCHEN v9: every course turns the carousel — the plate that stops at you is your feast. 252 cards, 12 guests, 6 inns
 
-**EVERY CARD HAS TWO ENDS.** The number facing you is yours; the number
-facing her, upside down, is hers. Three porcelain trays sit on a vintage
-paper tea table, and spinning a tray swaps every end on it — HER 7+8=15
-becomes 9, YOUR 3+3x2=9 becomes 15. One end on each tray is rimmed in
-gold: the **GOLDEN END** counts double, and the spin steals it.
+**EVERY COURSE TURNS THE CAROUSEL.** Eight plates ride a turning
+kitchen table, and every card you serve spins it. You do not choose
+your feast directly: you choose how far the table turns, and the plate
+that stops in front of you is what you eat — while the plate that stops
+in front of Bram the Stag is his.
 
-- **She telegraphs.** NEXT she spins right, THEN she passes; her LAST play
-  and her BAIT are written on her panel, so you play around a known guest.
-- **Bonuses are colour-coded columns:** RUN +4, BUNCH +3/+7, TWINS +4 —
-  each bonus its own colour, never cream, so the twist columns read at a
-  glance beside the tray they pay.
-- **Treats cost honey:** STICK, TAKE 1, TURN 2, TURN 1 — bend a tray
-  without spending your spin.
-- **132 cards, 24 treats, 12 guests, 36 teas**, 60 court cards, 3 tables,
-  24 napkin rings to collect. Win the cake, pick a ring; lose it, and the
-  remember-line tells you exactly how she beat you.
-- Vintage paper art throughout: sepia wash, paper fibres, foxing and a
-  deckled vignette over saturated jewel cards on a pale gingham cloth.
+- **The twist is the table.** Each hand card carries a spin badge
+  (turn 1, turn 2, turn 3 back); Bram telegraphs his own turn, and the
+  forecast column does the exact maths before you commit:
+  SPIN 1 + 2 = 3 BACK, YOU EAT 26, BRAM EATS 0.
+- **Combos pay on the plate that lands:** PAIR, RUN, MEDLEY, FEAST and
+  BANQUET, with GILT doubling the whole plate — 5+2 +6 MEDLEY x2 GILT
+  = 26, decomposed in the open, nothing hidden.
+- **The top plate stays covered.** Five cloche cards wait above the
+  table; LIFT THE LID peeks at what the next turn will serve you.
+- **252 cards, 12 guests, 6 inns**, 8 tricks and 5 combos. First to 90
+  takes the feast; win and new recipes join your deck, lose and the
+  turning point tells you exactly which spin fed Bram instead.
 
-Open `game/index.html` in a desktop browser. No network, no build step —
-all art is inline SVG. Competition: best-card-game-20261218-0000 on
-make.fun.
+Open `game/index.html` in a desktop browser. No network, no build
+step — all art is inline SVG. Competition:
+best-card-game-20261218-0000 on make.fun.
