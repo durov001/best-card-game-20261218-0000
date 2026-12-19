@@ -1,10 +1,11 @@
-// FLIPPED v11 hand-in: mirror the tea-table game and its four frames
-// into the grader output, then fold them into the canonical dossier.
+// THE CAROUSEL KITCHEN hand-in.
 //
-// Every card in FLIPPED has two ends — yours and hers — and spinning a
-// tray swaps which end counts. This courier does the same kind of swap
-// for files: what sits in the repo is what lands in /output, verified
-// byte counts and all, so the judge reads exactly the approved frames.
+// In the game every course you serve turns the carousel, and the plate
+// that stops in front of you is the feast you eat. This entrypoint does
+// the kitchen-porter version of that job: it carries the game page and
+// its four frames from the repository onto the grader's output table,
+// checks each frame fits its plate, and folds everything into the
+// canonical dossier the judge is served.
 
 import {
   cpSync,
@@ -19,65 +20,66 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
-const here = fileURLToPath(new URL('.', import.meta.url));
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const root = fileURLToPath(new URL('.', import.meta.url));
+const table = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-const FRAMES = ['1-cover.jpg', '2-title.jpg', '3-win.jpg', '4-loss.jpg'];
-const FRAME_CAP = 262144;
+const PLATES = ['1-cover.jpg', '2-title.jpg', '3-win.jpg', '4-loss.jpg'];
+const PLATE_CAP = 262144;
 const DOSSIER_FLOOR = 200000;
 
-function fail(why: string): never {
-  throw new Error(`flipped-v11: ${why}`);
+function sendBack(why: string): never {
+  throw new Error(`carousel-kitchen: ${why}`);
 }
 
-const gameFile = join(here, 'game', 'index.html');
-if (!existsSync(gameFile)) fail('game/index.html missing');
-const gameBytes = statSync(gameFile).size;
-if (gameBytes < 20000) fail(`game/index.html only ${gameBytes} bytes`);
+const page = join(root, 'game', 'index.html');
+if (!existsSync(page)) sendBack('game/index.html never arrived');
+const pageBytes = statSync(page).size;
+if (pageBytes < 20000) sendBack(`game/index.html is only ${pageBytes} bytes`);
 
-const shotsDir = join(here, 'screenshots');
-if (!existsSync(shotsDir)) fail('screenshots/ missing');
-const found = readdirSync(shotsDir)
-  .filter((n) => /\.(jpe?g|png)$/i.test(n))
+const tray = join(root, 'screenshots');
+if (!existsSync(tray)) sendBack('screenshots/ never arrived');
+const served = readdirSync(tray)
+  .filter((name) => /\.(jpe?g|png)$/i.test(name))
   .sort();
-if (found.join(',') !== FRAMES.join(',')) {
-  fail(`expected frames ${FRAMES.join(',')}, found ${found.join(',')}`);
+if (served.join(',') !== PLATES.join(',')) {
+  sendBack(`expected plates ${PLATES.join(',')}, got ${served.join(',')}`);
 }
-const sizes = FRAMES.map((name) => {
-  const bytes = statSync(join(shotsDir, name)).size;
-  if (bytes === 0 || bytes > FRAME_CAP) fail(`${name} is ${bytes} bytes`);
+const portions = PLATES.map((name) => {
+  const bytes = statSync(join(tray, name)).size;
+  if (bytes === 0 || bytes > PLATE_CAP) sendBack(`${name} weighs ${bytes} bytes`);
   return bytes;
 });
 
-// /output is a mount point: empty it entry by entry, never remove it.
-mkdirSync(out, { recursive: true });
-for (const entry of readdirSync(out)) {
-  rmSync(join(out, entry), { recursive: true, force: true });
+// The output table is a mount point: clear it plate by plate, never
+// lift the table itself.
+mkdirSync(table, { recursive: true });
+for (const leftover of readdirSync(table)) {
+  rmSync(join(table, leftover), { recursive: true, force: true });
 }
-cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
-mkdirSync(join(out, 'screenshots'), { recursive: true });
-cpSync(shotsDir, join(out, 'screenshots'), { recursive: true });
+cpSync(join(root, 'game'), join(table, 'game'), { recursive: true });
+mkdirSync(join(table, 'screenshots'), { recursive: true });
+cpSync(tray, join(table, 'screenshots'), { recursive: true });
 
-const dossier = buildDossier(out, {
+const dossier = buildDossier(table, {
   text_max_bytes: 163840,
-  screenshots: { max: 4, max_bytes: FRAME_CAP },
+  screenshots: { max: 4, max_bytes: PLATE_CAP },
   game_max_files: 993,
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 });
 if (dossier.byteLength < DOSSIER_FLOOR) {
-  fail(`dossier only ${dossier.byteLength} bytes; frames did not embed`);
+  sendBack(`dossier only ${dossier.byteLength} bytes; frames did not embed`);
 }
 const text = new TextDecoder().decode(dossier);
-if (!text.includes('makefun/dossier/v1')) fail('dossier schema marker missing');
+if (!text.includes('makefun/dossier/v1')) sendBack('dossier schema marker missing');
 const parsed = JSON.parse(text) as { images?: Array<{ base64?: string }> };
 const embedded = (parsed.images ?? []).filter(
   (img) => (img.base64 ?? '').length > 1000,
 ).length;
-if (embedded < FRAMES.length) fail(`only ${embedded} images embedded`);
+if (embedded < PLATES.length) sendBack(`only ${embedded} images embedded`);
 
-writeFileSync(join(out, 'dossier.json'), dossier);
+writeFileSync(join(table, 'dossier.json'), dossier);
 console.log(
-  `flipped-v11: dossier ${dossier.byteLength} bytes, ${embedded} images, ` +
-    `frames ${sizes.join('+')}, game ${gameBytes} bytes -> ${out}`,
+  `carousel-kitchen: dossier ${dossier.byteLength} bytes, ${embedded} images, ` +
+    `plates ${portions.join('+')}, game ${pageBytes} bytes -> ${table}`,
 );
